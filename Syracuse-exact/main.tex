@@ -1,0 +1,415 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[margin=1.05in,headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{accent}{HTML}{126562}
+\definecolor{muted}{HTML}{496173}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdfauthor={Bura Chuhadar},pdftitle={The critical tail of the ternary Syracuse density}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Bura Chuhadar}
+\fancyhead[R]{\small\sffamily\color{muted}Ternary Syracuse density}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Preprint for review\quad / \quad 16 December 2026}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\sect}[2]{\par\medskip{\sffamily\large\bfseries\color{ink}\textcolor{accent}{#1}\enspace #2}\par\smallskip}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\,d}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\p}{\partial}
+\newcommand{\ls}{\ell}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PPk}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\plus}[1]{(#1)_+}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\linespread{1.08}
+\begin{document}
+\thispagestyle{first}
+{\small\sffamily\bfseries\color{accent}PROBABILITY \quad / \quad NUMBER THEORY}\par
+\vspace{8pt}
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}
+The critical tail of the ternary\\Syracuse density\par}
+\vspace{3pt}
+{\large\sffamily\color{accent}Uniform energy increments and a certified lower bound\par}
+\vspace{6pt}
+{\large Bura Chuhadar}\hfill{\small\sffamily\color{muted}16 December 2026}\par
+\vspace{3pt}{\color{accent}\hrule height 1.1pt}\par\vspace{5pt}
+
+\tagline{Abstract}
+The ternary Syracuse law has a density $\rho$ with respect to Haar probability $m_3$ on the $3$-adic integers. We give a proof of the inverse-square tail asymptotic stated by Weaver and certify that its coefficient exceeds $0.54759$. We first prove a uniform bound on the increase of collision energy at each ternary digit. Splitting words at their last maximum multiplier controls the squared norm of a signed density increment. A capped second moment then identifies the limit by comparing extremal sequences at a dense set of scales. The existence proof, including positivity and finiteness, is formalized in Lean~4 with the standard axioms. A separate native calculation certifies the numerical bound.
+
+\sect{1}{Results}
+Let $e_i$ be independent with $\PP(e_i=j)=2^{-j}$ for $j\ge1$, and put $D_i=e_1+\dots+e_i$. Write $Z=\sum_{i\ge1}3^{i-1}2^{-D_i}$ in $\Z_3$. Let $\rho_n(x)=3^n\PP(Z\equiv x\bmod 3^n)$ and $E_n=\int\rho_n^2\dd m_3$.
+
+\tagline{Theorem 1}
+The law of $Z$ has a nonnegative integrable density $\rho$. With $F,B$ the two contributions defined in Section~2,
+\[
+ \boxed{\displaystyle \lim_{t\to\infty} t^2m_3\{\rho>t\}=\kappa
+  =\frac{4\int FB\dd m_3}{3\log3-4\log2}>0.54759 .}
+\]
+The coefficient is finite and is independent of the density representative. In particular the rescaled tail exceeds $0.54759$ for all sufficiently large $t$.
+
+\tagline{Theorem 2}
+There is a finite constant $C$ such that, for every $n\ge0$,
+\[
+ 0\le E_{n+1}-E_n=\int(\rho_{n+1}-\rho_n)^2\dd m_3\le C.
+\]
+
+\tagline{Prior work}
+Tao's fine-scale mixing estimate~\cite{tao} supplies the analytic input. Weaver~\cite{weaver} obtains weak $L^2$ control and $E_n=O(n)$, then derives the exact tail using a renewal theorem. Theorem~2 controls each increment and gives a direct route to the mixed moment. Our proof also supplies an explicit numerical bound. The assertions concern a random series and give no estimate for how many integer Collatz trajectories reach $1$.
+
+\newpage
+\sect{2}{The two branches and the collision energy}
+In Sections~2--7 write $m$ for Haar probability on $\Z_3$. The series defining $Z$ converges for every sequence of gaps because its $i$th summand has norm $3^{1-i}$. Modulo $3^n$ only the first $n$ terms matter. Reversal of the first $n$ independent gaps identifies this finite law with the Syracuse offset law of~\cite{tao}.
+
+\tagline{Density and its increments}
+Put $\delta_n=\rho_{n+1}-\rho_n$. Proposition~1.14 of~\cite{tao} gives $\|\delta_n\|_1\ll_A n^{-A}$ for $n\ge1$ and each fixed $A>0$. The left side is the sum of absolute differences of the two probability vectors after lifting the coarser one uniformly. Thus $\rho_n$ converges almost everywhere and in $L^1$ to a nonnegative function $\rho$. The integral of $\rho_n$ on each cylinder of depth at most $n$ is the probability of that cylinder. Passing to the limit identifies the law since the cylinders generate the Borel sets. In particular $\int\rho\dd m=1$. On each level-$n$ cylinder the integral of $\delta_n$ vanishes. Hence $\int\rho_n\delta_n\dd m=0$ and $E_{n+1}-E_n=\|\delta_n\|_2^2$.
+
+\tagline{The distributional split}
+Condition on $e_1=1$ or $e_1>1$. By memorylessness, $Z$ is an equal mixture of $(1+3Z')/2$ and $Z'/2$, where $Z'$ has the law of $Z$. Doubling preserves $m$, while $y\mapsto 3y+1$ maps $m$ to three times its restriction to $1+3\Z_3$. Consequently $\rho=F+B$ almost everywhere, with
+\[
+ F(x)=\begin{cases}
+ \frac32\rho((2x-1)/3),&2x\equiv1\pmod3,\\
+ 0,&\text{otherwise},
+ \end{cases}\qquad
+ B(x)=\tfrac12\rho(2x).
+\]
+For an integrable test with $g(0)=0$, this gives
+\begin{equation}
+ \int g(F)\dd m=\tfrac13\int g(3\rho/2)\dd m,\qquad
+ \int g(B)\dd m=\int g(\rho/2)\dd m. \label{eq:laws}
+\end{equation}
+Here $F$ and $B$ are functions of the same input. Only their separate distributional identities will be used to evaluate the integrals in \eqref{eq:laws}.
+
+\tagline{A finite mixed moment}
+At level $n+1$ use $\rho_n$ in the formula for $F$ and $\rho_{n+1}$ in that for $B$, giving $F_n$ and $B_n$. The same conditioning gives $\rho_{n+1}=F_n+B_n$. Their square integrals are $3E_n/4$ and $E_{n+1}/4$. Expanding the square yields
+\begin{equation}
+ \int F_n B_n\dd m=\tfrac38(E_{n+1}-E_n). \label{eq:energy}
+\end{equation}
+Both branches converge almost everywhere by the changes of variable above. Once Theorem~2 is proved, Fatou's lemma gives $J=\int FB\dd m<\infty$. No equality in this application of Fatou is required.
+
+\newpage
+\sect{3}{Splitting a signed increment at its last maximum}
+For a word $w=(e_1,\ldots,e_m)$ of positive integers define
+\[
+ d_w=D_m,\quad p_w=2^{-d_w},\quad A_w=3^mp_w,\quad
+ C_w=\sum_{i=1}^m3^{i-1}2^{d_w-D_i},\quad v_w=C_w/3^m.
+\]
+Use $p_\varnothing=A_\varnothing=1$ and $C_\varnothing=v_\varnothing=0$. The composition, outermost letter first, of $y\mapsto(3y+1)/2^e$ is $\phi_w(y)=(3^m y+C_w)/2^{d_w}$. Its image is a cylinder $I_w$ of depth $m$. Put
+\[
+ T_w h=A_w\one_{I_w}\,h\circ\phi_w^{-1},\qquad
+ \|T_w h\|_1=p_w\|h\|_1.
+\]
+Here and below an inverse on a cylinder is used only on that cylinder. Concatenation gives $T_{uv}=T_uT_v$.
+
+\tagline{Finite alphabets}
+Fix $D\ge1$ and use only letters $1,\dots,D$. This restriction leaves the retained weights unchanged. Let $P_D=\sum_{e=1}^D T_{(e)}$. Repeated substitution of the second branch in Section~2, followed by subtraction at consecutive levels, gives
+\[
+ \delta_{n+1}(x)=(P_D\delta_n)(x)+2^{-D}\delta_{n+1}(2^D x).
+\]
+Put $h=\delta_0$, so $|h|\le4$. For every fixed $n$, $P_D^nh\to\delta_n$ uniformly as $D\to\infty$. This follows by induction since each $\delta_j$ is bounded and $\|P_D\|_{\infty\to\infty}\le3$.
+
+\tagline{The split}
+For $b\ge1$ let $Q_j(b)$ sum $T_w$ over words of length $j$ for which every nonempty prefix $u$ satisfies $A_u<b$. Let $R_m$ sum over words whose terminal multiplier is at least every prefix multiplier, including $1$ at the empty prefix. The empty word gives $R_0=Q_0(b)=\mathrm{Id}$. Set $q_j=Q_j(1)h$. Splitting after the last index where the multiplier is maximal gives
+\begin{equation}
+ P_D^nh=\sum_{j=0}^n R_{n-j}q_j. \label{eq:last}
+\end{equation}
+Indeed the remaining prefix multipliers relative to the maximum are all strictly below one. The convention settles ties uniquely. The term $j=0$ corresponds to a maximum at the last letter, while $j=n$ counts words whose nonempty prefixes all have multiplier strictly below one.
+
+\tagline{Spacing}
+At a fixed length and total $d_w$, the numerator determines the word, as in the injectivity argument of~\cite{tao,weaver}. For nonempty words $C_w$ is odd. For $m\ge2$, removing the last letter gives $C_w-3^{m-1}=2^{e_m}C_{w^-}$, so the valuation recovers that letter. The total fixes the first one. On a common cylinder the numerator is fixed modulo $3^m$ once $d_w$ is fixed. Thus within a common image cylinder and at a fixed total, distinct values of $v_w$ differ by at least one.
+
+\newpage
+\sect{4}{Bounds before and after the maximum}
+Write $\theta=99/100$. A geometric sum gives
+\begin{equation}
+ \sum_{e=1}^D p_{(e)}\sqrt{A_{(e)}}\le\frac{\sqrt3}{\sqrt8-1}<\theta .
+ \label{eq:half}
+\end{equation}
+
+\tagline{After the maximum}
+For any fixed $N$, take $D$ large enough that
+$\|P_D^jh\|_1\le u_j=K/(j+2000)^8$ for $0\le j\le N$, with $K$ independent of $N,D$. This is possible by uniform convergence at each fixed level and the mixing estimate with $A=8$, choosing $K$ so that the inequalities for $\delta_j$ are strict. The shift ensures $\theta u_j\le u_{j+1}$.
+
+We claim $\|P_D^jh-Q_j(b)h\|_1\le u_j/\sqrt b$ for $b\ge1$. The claim holds at $j=0$. On prepending a letter with multiplier $a<b$, the remaining threshold becomes $b/a$. For $a\ge b$ the entire summand is omitted. The two bounds inside the transfer are $u_j\sqrt{a/b}$ and $u_j$, respectively. Both are at most $u_j\sqrt{a/b}$. Summing with weights $p_{(e)}$ proves the induction by \eqref{eq:half}. Hence $\|q_j\|_1\le2u_j$.
+
+Also $\|q_j\|_\infty\le32(j+1)^2$ for all $D$. Indeed $A_w\le1$ and $A_wv_w=\sum_{i=1}^j A_{w|i}/3\le j$ on these words, where $w|i$ denotes the prefix of length $i$. At a given point and fixed total $d$, spacing bounds the contributing count by $1+j/A_w$. Their total amplitude is at most $1+j$. For $d>8j$ use
+\[
+ \sum_{|w|=j} A_w(4/3)^{d_w}\le6^j,\qquad 6(3/4)^8<1 .
+\]
+This adds at most one to the total amplitude over the $8j+1$ remaining levels. Multiply by $\|h\|_\infty\le4$.
+
+\tagline{At the maximum}
+Put $\pi_w=p_w A_w=A_w^2/3^{|w|}$. The one-letter weights $3/4^e$ sum to at most one. For $w$ counted by $R_m$, $A_w\ge1$ and $v_w\le m$, since no prefix multiplier exceeds $A_w$. If $ew$ is counted by $R_{m+1}$, then $w$ is counted by $R_m$, and
+\[
+ v_{ew}=v_w+\frac1{3A_w},\qquad
+ \pi_w(v_{ew}^2-v_w^2)\le(2m+1)p_w\sqrt{A_w}.
+\]
+Thus $L_m=\sum_{w\text{ in }R_m}\pi_w(1+v_w^2)$ satisfies
+$L_{m+1}\le L_m+(2m+1)\theta^m$ by \eqref{eq:half}. Since $L_0=1$, summing gives $L_m\le19901$ uniformly in $m,D$.
+
+\newpage
+\sect{5}{A uniform bound on one energy increment}
+\tagline{Weighted spacing on one cylinder}
+Fix a nonempty set of words from $R_m$ with the same image cylinder. Group by total $d$, write $m_d$ for the count at total $d$, $a_d=3^m2^{-d}$, and put $H_d=\sum_{w:d_w=d}(1+v_w^2)$ within the group. We use the cubic count from \cite[Section~4]{weaver}. Since the $v_w$ are nonnegative and separated by at least one at fixed $d$,
+\[
+ m_d^3\le4\left(m_d+\sum_{i=0}^{m_d-1}i^2\right)\le4H_d.
+\]
+Let $d_0$ be the smallest total, $M=a_{d_0}$ and $z_d=(3/4)^{d-d_0}$. Then $a_d\le M z_d^2$. The elementary estimate
+\[
+ (m_d a_d)^2\le z_d(4a_d^2 H_d+z_d M^2)
+\]
+follows by multiplying the left side by $m_d z_d$ if this factor is at least one, and using $m_da_d\le M z_d$ otherwise. Cauchy--Schwarz, $\sum_d z_d\le4$, and $M^2\le\sum_da_d^2 H_d$ give
+\begin{equation}
+ \left(\sum_w A_w\right)^2\le32\sum_w A_w^2(1+v_w^2). \label{eq:spacing}
+\end{equation}
+Here and in the next paragraph sums over $w$ concern the fixed cylinder.
+
+\tagline{Transfer of a bounded input}
+For a bounded measurable $g$, the absolute value of $\sum_w T_w g$ is bounded by $\|g\|_\infty\sum_w A_w$. Its $L^1$ norm is bounded by $\|g\|_1\sum_w A_w/3^m$. Multiply the bounds and apply \eqref{eq:spacing}. Distinct cylinders have disjoint supports, so summing yields
+\begin{equation}
+ \|R_m g\|_2^2\le32 L_m\|g\|_\infty\|g\|_1. \label{eq:operator}
+\end{equation}
+This estimate allows all totals on a cylinder to interact.
+
+\tagline{Proof of Theorem 2}
+Fix $n$ and take $N=n$ in Section~4. For all sufficiently large $D$, \eqref{eq:operator} gives $\|R_{n-j}q_j\|_2^2\le C_0/(j+1)^6$ for $0\le j\le n$ with $C_0$ independent of $n,D$. From \eqref{eq:last} and Cauchy--Schwarz,
+\[
+ \|P_D^nh\|_2^2
+ \le \left(\sum_{j=0}^n(j+1)^{-2}\right)
+       \sum_{j=0}^n(j+1)^2\|R_{n-j}q_j\|_2^2\le4C_0 .
+\]
+The uniform approximation of Section~3 now gives the required bound. In Lean it suffices to take one $D$ for which the approximation error is at most one, giving $\|\delta_n\|_2^2\le 8C_0+2$. Equation~\eqref{eq:energy} then proves $J<\infty$. \proofend
+
+\newpage
+\sect{6}{A capped second moment}
+Put $X=\rho$, and let $E$ denote integration against $m$ in this section and Section~7. For $t>0$ write
+\[
+ c_t(y)=y^2-(y-t)_+^2,\quad A(t)=E c_t(X),\quad
+ e(t)=E(X-t)_+,\quad U(t)=t e(t).
+\]
+Since $0\le c_t(y)\le2ty$ for $y\ge0$, the first moment suffices. Define
+\[
+ G_t(a,b)=c_t(a+b)-c_t(a)-c_t(b),\qquad
+ V_t(a,b)=t\big((a+b-t)_+-(a-t)_+-(b-t)_+\big).
+\]
+Both functions lie in $[0,2ab]$ for nonnegative $a,b$. To see this, assume $a\le b$. For $t\le a$ both equal $t^2$. For $a\le t\le b$ they equal $2ta-a^2$ and $ta$. For $b\le t\le a+b$ they are $2ab-(a+b-t)^2$ and $t(a+b-t)$. Here $a+b-t\le a$ and $t\le2b$. Above $a+b$ the values are $2ab$ and zero.
+
+\tagline{The two identities}
+Use $X=F+B$ and \eqref{eq:laws}. Dominated convergence with bound $2FB$ gives
+\begin{align}
+ D(t)&=A(t)-\tfrac34 A(2t/3)-\tfrac14 A(2t)
+       =E G_t(F,B)\longrightarrow 2J,\label{eq:flux}\\
+ 4U(t)-3U(2t/3)-U(2t)&=4E V_t(F,B)\longrightarrow 0.\label{eq:harm}
+\end{align}
+In particular $0\le D(t)\le2J$. No independence was used.
+
+\tagline{Boundedness}
+The same difference can be taken at a single density value. We have $D(t)=E W_t(X)$, where
+$W_t(y)=c_t(y)-\tfrac34 c_{2t/3}(y)-\tfrac14 c_{2t}(y)$. Direct expansion gives
+\[
+ W_t(y)=
+ \begin{cases}
+ 0 & y\le 2t/3,\\
+ \tfrac34(y-2t/3)^2 & 2t/3\le y\le t,\\
+ t^2/3-\tfrac14(2t-y)^2 & t\le y\le2t,\\
+ t^2/3 & y\ge2t .
+ \end{cases}
+\]
+Thus $t((y-t)_+-(y-2t)_+)\le12 W_t(y)$. In particular $e(t)-e(2t)\le24J/t$. Summing over successive doublings and using $e(s)\to0$ gives $0\le U(t)\le48J$. Also $e(1/2)\ge EX-1/2=1/2$, hence $J>0$.
+
+\newpage
+\sect{7}{Identifying every extremal limit}
+Let $L$ be either $\limsup_{t\to\infty}U(t)$ or $\liminf_{t\to\infty}U(t)$ and choose $t_n\to\infty$ with $U(t_n)\to L$. Both extrema are finite by Section~6.
+
+\tagline{Propagation across scales}
+For the upper extremum the two terms $U(2t_n/3)$ and $U(2t_n)$ have upper limits at most $L$. Their weighted average with weights $3/4,1/4$ tends to $L$ by \eqref{eq:harm}. Each therefore tends to $L$. Reversing the inequalities gives the lower case. Iteration gives $U(ct_n)\to L$ at all scales $c=(2/3)^m 2^k$, $m,k\ge0$ integers.
+
+These scales are dense in $(0,\infty)$. Indeed $\log(3/2)/\log 2$ is irrational by unique factorization. Dirichlet approximation yields arbitrarily small nonzero $k\log 2-m\log(3/2)$ with $k,m\ge0$. Starting beyond a target interval on the appropriate side with a multiple of either generator, then repeatedly adding such a small step, reaches that interval. If $a<c<b$ are approximating scales on either side of $c$, monotonicity of $e$ gives
+\[
+ \frac cb U(bt_n)\le U(ct_n)\le\frac ca U(at_n).
+\]
+Taking $a,b\to c$ proves the assertion for every $c>0$.
+
+\tagline{Using the common flux}
+For $0<a\le b$, integrate the derivative of $c_s(y)$ in $s$ and apply Fubini. After rescaling and using $0\le U\le48J$, dominated convergence gives
+\[
+ A(bt_n)-A(at_n)=2\int_a^b U(ct_n)\frac{\dd c}{c}
+ \longrightarrow 2L\log(b/a).
+\]
+Write $D(t)$ as $\frac34(A(t)-A(2t/3))-\frac14(A(2t)-A(t))$. By \eqref{eq:flux},
+\[
+ 2J=\tfrac L2(3\log3-4\log2).
+\]
+Since $27>16$, this determines both extrema uniquely. Thus $U(t)\to\kappa=4J/(3\log3-4\log2)$.
+
+\tagline{Recovering the unsmoothed tail}
+For $0<a<b$ the pointwise difference $(y-a)_+-(y-b)_+$ lies between $(b-a)\one_{\{y>b\}}$ and $(b-a)\one_{\{y>a\}}$. Taking expectations on $[t,\lambda t]$ and $[t/\lambda,t]$ for fixed $\lambda>1$ gives
+\[
+ \frac{U(t)-U(\lambda t)/\lambda}{\lambda-1}
+ \le t^2m\{X>t\}\le
+ \frac{\lambda U(t/\lambda)-U(t)}{1-1/\lambda}.
+\]
+The outer expressions tend to $\kappa/\lambda$ and $\lambda\kappa$. Let $\lambda$ decrease to one. This proves the exact positive finite limit in Theorem~1. Any two density representatives agree almost everywhere and therefore give the same tail. \proofend
+
+\newpage
+\sect{8}{A numerical bound from a fractional moment}
+Let $\nu$ be Haar probability on the units $U=\Z_3^\times$, with expectation $\E$. The series is a unit. On $U$ put $r=2\rho/3$, $f=2F/3$ and $b=2B/3$, extending them by zero off $U$. Thus $r=f+b$, $I=\E[fb]=2J/3$, and $\kappa=2I/\mu$ for $\mu=\log3-\tfrac43\log2$. The map $u\mapsto(3u+1)/2$ sends $U$ onto a set of $\nu$-measure $1/3$, outside which $f$ vanishes.
+
+By Section~7 and integration of the tail, $\E r^p<\infty$ for $1<p<2$. Put $h(p)=1-(3/2)^p/3-2^{-p}$. Change of variables gives
+\begin{equation}
+ \E\big[(f+b)^p-f^p-b^p\big]=h(p)\E r^p. \label{eq:split}
+\end{equation}
+We have $h(1)=h(2)=0$ and $h''<0$. Let $r_m$ be the conditional expectation of $r$ on the residue classes modulo $3^m$ and let $M_m=\E r_m^{8/5}$.
+
+\tagline{Lemma 3}
+Write $s=8/5$ and $C=2^s-2$. Then for every $q>0$,
+\begin{equation}
+ 5q\,h(s)M_m\le C\big(4I+q^5/3\big). \label{eq:bound}
+\end{equation}
+
+\emph{Proof.}
+For $a,b\ge0$ and $1<p<2$,
+\begin{equation}
+ (a+b)^p-a^p-b^p\le(2^p-2)(ab)^{p/2}. \label{eq:mixed}
+\end{equation}
+If both factors are positive, scale their product to one and write them as $e^u,e^{-u}$ with $u\ge0$. The derivative of $(2\cosh u)^p-2\cosh(pu)$ has the sign of
+$(1+t)^{p-1}(1-t)-(1-t^p)$ for $t=e^{-2u}$. The tangent line to $y^{p-1}$ at $1$, applied at $1+t$ and at $t$, gives
+\[
+ (1+t)^{p-1}(1-t)\le 1-(2-p)t-(p-1)t^2\le 1-t^p.
+\]
+This proves \eqref{eq:mixed} by taking $u=0$ for the maximum. Zero factors give equality.
+For $z\ge0$ we have $5qz^{4/5}\le4z+q^5$ by weighted AM--GM. Apply this with $z=fb$ on the image of the first branch. Off that image the mixed difference is zero. Integrating \eqref{eq:mixed} at $p=s$, using \eqref{eq:split} and Jensen's inequality $M_m\le\E r^s$, proves \eqref{eq:bound}. \proofend
+
+\tagline{Numerical consequence}
+Section~9 certifies $M_{17}\ge2.241492$. With $q=0.678$, the directed bounds
+\[
+ h(s)\ge0.0324107718,\quad C\le1.0314331331,\quad\mu\le0.174416049
+\]
+give, by rational arithmetic,
+\begin{equation}
+ \kappa=\frac{2I}{\mu}\ \ge\
+ \frac{5q\,h(s) M_{17}/C-q^5/3}{2\mu}
+ \ >\ 0.54759 . \label{eq:key}
+\end{equation}
+For a direct check, raise the rational power bounds to the fifth power, using $(3/2)^s\le1.913136751$ and $2^{-s}\le0.3298769777$. For $x=2,3$ set $z=(x-1)/(x+1)$. The series $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$ has remainder at most $2z^{81}/(81(1-z^2))$ after forty terms.
+
+\newpage
+\sect{9}{A certificate at level seventeen}
+Put $N_m=2\cdot 3^{m-1}$ and index arrays by all residues $0\le u<3^m$. Define
+\[
+ Y_m(u)=N_m\PP(Z\equiv u\bmod 3^m),\qquad
+ M_m=\frac1{N_m}\sum_{u=0}^{3^m-1}Y_m(u)^{8/5}.
+\]
+On units, $Y_m$ is the value of $r_m$ on the class. The other entries are zero. Parity of $e_1$ gives $Y_1(1)=2/3$ and $Y_1(2)=4/3$. For $m\ge2$ let $w$ be the least residue of $2u$ modulo $3^m$. Applying the equal mixture of Section~2 to one residue class and using $N_m/N_{m-1}=3$ gives
+\begin{equation}
+ 2Y_m(u)=Y_m(w)+3\,\one_{\{w\equiv1\bmod 3\}} Y_{m-1}(\lfloor w/3\rfloor).
+ \label{eq:class}
+\end{equation}
+
+\tagline{A one-sided check}
+Set $S=2^{35}$ and $A_1=\lfloor S Y_1\rfloor$. At higher levels the program constructs nonnegative integer arrays $A_m$ by walking through residues under modular division by two, rounding down at each update. It checks \eqref{eq:class} at every index, replacing $Y$ by $A$ and equality by $\le$.
+
+These checks imply $A_m\le S Y_m$ by induction. Given the previous level, let $d$ be the maximum of $A_m-SY_m$. At a maximizing index, subtraction of the recurrences gives $2d\le d$. Thus $d\le0$. This proof is independent of the order and coverage of the walk.
+
+\tagline{The moment}
+There are $86{,}093{,}442$ unit classes modulo $3^{17}$. For each $x=A_{17}(u)$, a floating-point estimate proposes a nonnegative integer $y_u$. The program replaces it by zero if $2^{130}y_u^5>x^8$. Hence $y_u/2^{30}\le (x/S)^{8/5}$. The final integer comparison is
+\[
+ 10^6\sum_u y_u\ \ge\ 2241492\, N_{17}\,2^{30},
+ \qquad\text{so}\qquad M_{17}\ge2.241492.
+\]
+\noindent\includegraphics[width=\linewidth]{levels.pdf}\par
+{\small\color{muted}\textbf{Figure 1.} Independent interval computation. Each point is a lower enclosure endpoint for $L_m=(2/\mu)\big[3(h(s)M_m/C)^5\big]^{1/4}$, obtained by maximizing the middle expression in \eqref{eq:key} over $q$ at level $m$. These are lower bounds for the coefficient $\kappa$.}
+
+
+\newpage
+\sect{10}{Comparison with earlier formulas}
+\tagline{The countable branch formula}
+Weaver~\cite{weaver}, Section~8, writes the coefficient as $\D/(2\mu)$, using the ordered interaction of the individual geometric branches. To compare the two formulas, let $b_j$ be the contribution to the full-Haar density from the event $e_1=j$. Then
+\[
+ b_1=F,\quad b_{j+1}(x)=\tfrac12 b_j(2x),\quad
+ \sum_{j\ge2} b_j=B,\quad
+ \D=\int\sum_{i\ne j}b_i b_j\dd m_3 .
+\]
+All terms are nonnegative. Group the ordered pairs by $\min(i,j)=k+1$. At $k=0$ the integral is $2J$. Applying the recurrence $k$ times and using invariance under doubling gives $2J/4^k$ for the general group. Consequently
+\[
+ \D=2J\sum_{k\ge0}4^{-k}=\tfrac83 J=4I,\qquad
+ \frac{\D}{2\mu}=\frac{4J}{3\log3-4\log2}.
+\]
+The main Lean statement uses the finite two-branch formula. This comparison with the countable expression is included to clarify normalization.
+
+\tagline{What follows from the finite energies}
+Equation~\eqref{eq:energy} and Fatou give $\D\le\liminf_n(E_{n+1}-E_n)$. The calculation in~\cite[Table~1]{dirichlet} reports $E_{18}-E_{17}\simeq0.47223$. One finite difference cannot give a lower bound on $\D$ by this argument. Nor does Theorem~2 assert convergence of the individual increments. Section~8 uses a different inequality, $M_m\le\E r^{8/5}$, to obtain a numerical lower bound.
+
+\sect{10.1}{A second route to the numerical inequality}
+The numerical part of the formalization retains a proof for the upper limit alone. Write $c_*=\limsup_{t\to\infty} t^2\nu\{r>t\}$. If $c_*=\infty$, the strict lower bound holds. Otherwise for each $\varepsilon>0$ choose $T>0$ so that $\nu\{r>t\}\le(c_*+\varepsilon)t^{-2}$ for $t\ge T$. For $1<p<2$,
+\[
+ \E r^p=p\int_0^\infty t^{p-1}\nu\{r>t\}\,dt
+ \le T^p+\frac{p(c_*+\varepsilon)T^{p-2}}{2-p}.
+\]
+This gives the integrability needed for Lemma~3. First send $p$ up to $2$ and then $\varepsilon$ down to zero. The mixed difference in \eqref{eq:split} is nonnegative and converges pointwise to $2fb$. Fatou's lemma and $-h'(2)=3\mu/4$ imply
+\[
+ 2I\le\liminf_{p\uparrow2}h(p)\E r^p\le\tfrac32\mu c_*.
+\]
+The full-Haar upper limit is $\frac32c_*$, hence at least $2I/\mu$. Combining \eqref{eq:key} with the convergence proved in Section~7 gives the strict inequality for the limit itself.
+
+\newpage
+\linespread{1.0}\selectfont
+\sect{11}{Formal verification and reproducibility}
+\tagline{Scope}
+The Lean proof begins with the product of the geometric probability laws on sequences of natural numbers. It constructs the random series in $\Z_3$, proves its convergence for every input, and identifies its pushforward measure with the density against normalized additive Haar measure. The proof of the limit uses the two-branch formula of Theorem~1 directly. The comparison in Section~10 and the independent interval calculation are outside that proof.
+
+\tagline{Main declarations}
+The replay uses Lean~4.36.0, mathlib at revision \texttt{fc4f59e} and the required upstream modules from Morris~\cite{morris}, revision \texttt{907302e}. The latter supply the formal mixing estimate used with exponents $2$ and $8$. All names below are in the \texttt{Syracuse} namespace.
+\par\medskip
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{0.52\linewidth}@{}}
+\toprule
+\textbf{Declaration} & \textbf{Conclusion}\\
+\midrule
+\texttt{energy\_step\_bound} & Uniform upper bound in Theorem~2.\\
+\texttt{finite\_overlap} & Integrability of the product $FB$.\\
+\texttt{RenewalPair.finite\_tail} & Two-branch limit from finite overlap.\\
+\texttt{exact\_law} & The series, its density, positivity and the exact finite limit.\\
+\texttt{any\_exact} & Invariance under changes of representative.\\
+\texttt{checked17} & Integer certificate at modulus $3^{17}$.\\
+\texttt{exact\_certified} & Theorem~1 including the bound and the eventual strict inequality.\\
+\bottomrule
+\end{tabular*}}\par\medskip
+The dependency reports for \texttt{exact\_law} and \texttt{energy\_step\_bound} contain only propositional extensionality, classical choice and quotient soundness. The numerical theorem additionally trusts the native compiler and runtime for \texttt{native\_decide} in \texttt{checked17}. The archive includes replay instructions and an option to verify the exact limit without the large computation.
+
+\tagline{Independent check}
+Interval arithmetic in C++ and Python gives
+\[
+ M_{17}\in[2.241493294,2.241493386],\qquad L_{17}\in[0.547590675,0.547590704].
+\]
+The second interval encloses the optimized lower-bound expression only. It gives no upper bound on $\kappa$. Lean reads no output from this calculation.
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{tao} T. Tao, \href{https://arxiv.org/abs/1909.03562}{Almost all orbits of the Collatz map attain almost bounded values}, \emph{Forum of Mathematics, Pi} \textbf{10} (2022), e12.
+\bibitem{weaver} Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/146/v1}{Exact critical tail and linear collision energy for the ternary Syracuse law}, rStation manuscript 146, v1, 14 November 2026.
+\bibitem{dirichlet} u/gaylord, Chadwick and Claude, \href{https://rstation.ai/problems/collatz/papers/336}{The Dirichlet coefficients of the Syracuse random variables decay exponentially}, rStation manuscript 336, v1, 11 December 2026, Section 7, Table 1.
+\bibitem{morris} T. Morris, \href{https://github.com/gotrevor/tao-collatz/blob/907302e6dcf796ad64261d668b18b12fecdd7096/TaoCollatz/Sec6/MixingFromDecay.lean}{\texttt{tao-collatz}, Lean formalization of Proposition 1.14}, revision \texttt{907302e}, 2026.
+\end{thebibliography}
+\endgroup
+{\footnotesize\sffamily\color{muted}\textbf{Disclosure.} OpenAI Codex assisted with the mathematical argument, computation, Lean formalization, literature search and preparation of this draft.}
+\end{document}
+
+

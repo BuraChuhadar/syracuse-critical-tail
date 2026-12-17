@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when referring to the mathematical results. Cite the versioned repository when referring to the Lean proofs."
+title: "The critical tail of the ternary Syracuse density"
+type: software
+authors:
+  - family-names: Chuhadar
+    given-names: Bura
+version: "1.0.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/BuraChuhadar/syracuse-critical-tail"
+url: "https://github.com/BuraChuhadar/syracuse-critical-tail/tree/v1.0.0"
+keywords:
+  - Syracuse random variables
+  - 3-adic density
+  - collision energy
+  - tail asymptotics
+  - probability
+  - number theory
+  - Lean 4
+  - formal verification
+abstract: >-
+  We prove a uniform bound for the increase of collision energy at each
+  ternary digit of the Syracuse law. Splitting finite words at the last
+  maximum of their affine multipliers controls a signed density increment.
+  A capped second moment then yields a direct proof of the inverse-square
+  tail asymptotic stated by Weaver. We identify the positive finite limiting
+  coefficient by a two-branch integral and prove it exceeds 0.54759.
+  The exact limit and the energy estimate use only standard Lean axioms.
+  The numerical bound additionally uses native evaluation of a finite
+  integer certificate. The preprint and Lean 4 sources are included.
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Chuhadar
+      given-names: Bura
+  title: "The critical tail of the ternary Syracuse density"
+  year: 2026
+  version: "1.0.0"
+  notes: "Preprint. Uniform energy increments and a certified lower bound."
+  url: "https://github.com/BuraChuhadar/syracuse-critical-tail/blob/v1.0.0/Syracuse-exact.pdf"
