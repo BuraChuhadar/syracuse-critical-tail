@@ -8,6 +8,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-16"
 license: Apache-2.0
+doi: "10.5281/zenodo.25314876"
 repository-code: "https://github.com/BuraChuhadar/syracuse-critical-tail"
 url: "https://github.com/BuraChuhadar/syracuse-critical-tail/tree/v1.0.0"
 keywords:
@@ -37,5 +38,6 @@ preferred-citation:
   title: "The critical tail of the ternary Syracuse density"
   year: 2026
   version: "1.0.0"
-  notes: "Preprint. Uniform energy increments and a certified lower bound."
+  notes: "Preprint included with the Lean 4 formalization in the Zenodo software archive."
+  doi: "10.5281/zenodo.25314877"
   url: "https://github.com/BuraChuhadar/syracuse-critical-tail/blob/v1.0.0/Syracuse-exact.pdf"

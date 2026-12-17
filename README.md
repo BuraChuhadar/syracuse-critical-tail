@@ -3,7 +3,7 @@
 **Uniform energy increments and a certified lower bound**  
 Bura Chuhadar · Preprint · 16 December 2026
 
-[Read the paper (PDF)](Syracuse-exact.pdf) · [Lean proof guide](Syracuse-exact/README.md) · [Verification record](Syracuse-exact/Verification.md) · [TeX source](Syracuse-exact/main.tex)
+[Read the paper (PDF)](Syracuse-exact.pdf) · [Lean proof guide](Syracuse-exact/README.md) · [Verification record](Syracuse-exact/Verification.md) · [TeX source](Syracuse-exact/main.tex) · [Zenodo archive](https://doi.org/10.5281/zenodo.25314877)
 
 Let $\rho$ be the density of the ternary Syracuse law with respect to Haar probability $m_3$ on the full ring of 3-adic integers. We prove that the increase of collision energy from one ternary digit to the next is uniformly bounded. A capped second moment then gives the exact tail formula
 
@@ -28,6 +28,8 @@ Start in [Syracuse-exact](Syracuse-exact/README.md#reproduce-the-lean-check) wit
 
 ## Citation and license
 
-Bura Chuhadar (2026). *The critical tail of the ternary Syracuse density*. Preprint and Lean 4 formalization, [version 1.0.0](https://github.com/BuraChuhadar/syracuse-critical-tail/tree/v1.0.0). [Citation metadata](CITATION.cff).
+Bura Chuhadar (2026). *The critical tail of the ternary Syracuse density*. Preprint and Lean 4 formalization, version 1.0.0. Zenodo. [doi.org/10.5281/zenodo.25314877](https://doi.org/10.5281/zenodo.25314877).
+
+Use the DOI above to cite the exact files in [this release](https://github.com/BuraChuhadar/syracuse-critical-tail/releases/tag/v1.0.0). Zenodo also maintains a [DOI for all versions](https://doi.org/10.5281/zenodo.25314876). See the [citation metadata](CITATION.cff).
 
 The paper and original code are released under the [Apache License 2.0](LICENSE). The included sources from Trevor Morris's formalization of Tao's mixing estimate retain their [upstream credits](Syracuse-exact/vendor/PROVENANCE.md) and [license](Syracuse-exact/vendor/LICENSE). The paper discloses AI assistance with the argument, calculation, formalization, literature search and writing.
